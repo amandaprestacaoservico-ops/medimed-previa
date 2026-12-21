@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Prévia desktop (1440 px) | Protótipo Medimed</title>
+<!-- Ferramenta de visualização do protótipo. NÃO publicar: deixar fora do ZIP. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #e9eeed; font: 14px system-ui, sans-serif; overflow: hidden; }
+  .barra { height: 40px; display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; background: #0E5855; color: #fff; }
+  .barra select, .barra button { font: inherit; padding: .2rem .5rem; border-radius: 6px; border: 0; }
+  .barra span { opacity: .8; margin-left: auto; }
+  .palco { position: absolute; top: 40px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+  iframe { border: 0; background: #fff; transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+</style>
+</head>
+<body>
+<div class="barra">
+  <label for="pg">Página:</label>
+  <select id="pg">
+    <option value="index.html">Início</option>
+    <option value="compre-agora.html">Preços</option>
+    <option value="como-funciona.html">Como funciona</option>
+    <option value="rede-credenciada.html">Rede credenciada</option>
+    <option value="empresas.html">Empresas</option>
+    <option value="quero-me-credenciar.html">Seja credenciado</option>
+    <option value="indique-e-ganhe.html">Indique e ganhe</option>
+    <option value="duvidas-frequentes.html">Dúvidas</option>
+    <option value="contato.html">Contato</option>
+  </select>
+  <label for="lg">Largura:</label>
+  <select id="lg">
+    <option value="1440" selected>1440 px (notebook/monitor)</option>
+    <option value="1280">1280 px</option>
+    <option value="1920">1920 px (monitor grande)</option>
+  </select>
+  <span id="info"></span>
+</div>
+<div class="palco" id="palco"><iframe id="tela" src="index.html" title="Prévia do site"></iframe></div>
+<script>
+  var tela = document.getElementById("tela"), palco = document.getElementById("palco");
+  var pg = document.getElementById("pg"), lg = document.getElementById("lg"), info = document.getElementById("info");
+  function ajustar() {
+    var largura = Number(lg.value), escala = Math.min(1, palco.clientWidth / largura);
+    tela.style.width = largura + "px";
+    tela.style.height = (palco.clientHeight / escala) + "px";
+    tela.style.transform = "scale(" + escala + ")";
+    info.textContent = "Exibindo em " + largura + " px, reduzido para " + Math.round(escala * 100) + "%";
+  }
+  pg.addEventListener("change", function () { tela.src = pg.value; });
+  lg.addEventListener("change", ajustar);
+  window.addEventListener("resize", ajustar);
+  ajustar();
+</script>
+</body>
+</html>
